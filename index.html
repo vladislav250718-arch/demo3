@@ -1,1 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landing для Яндекс Direct</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Montserrat,sans-serif;background:#fff;color:#222;overflow-x:hidden}
+header{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(255,255,255,.95);
+backdrop-filter:blur(10px);
+z-index:1000;
+box-shadow:0 2px 15px rgba(0,0,0,.05);
+}
+.nav{
+max-width:1300px;
+margin:auto;
+padding:18px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.logo{
+font-weight:800;
+font-size:24px;
+color:#ff5e14;
+}
+.menu a{
+text-decoration:none;
+color:#222;
+margin-left:25px;
+font-weight:600;
+}
+.btn{
+background:#ff5e14;
+color:#fff;
+padding:14px 24px;
+border-radius:8px;
+text-decoration:none;
+font-weight:700;
+transition:.3s;
+}
+.btn:hover{transform:translateY(-3px)}
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80') center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+}
+.hero h1{
+font-size:68px;
+max-width:950px;
+}
+.hero p{
+font-size:22px;
+margin:25px auto;
+max-width:700px;
+}
+section{padding:100px 20px}
+.wrap{max-width:1300px;margin:auto}
+h2{text-align:center;font-size:42px;margin-bottom:50px}
+.advantages,.stats,.grid{
+display:grid;
+gap:25px;
+}
+.advantages{
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+}
+.adv{
+background:#f8f8f8;
+padding:30px;
+border-radius:18px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+.stats{
+grid-template-columns:repeat(4,1fr);
+text-align:center;
+}
+.num{
+font-size:56px;
+font-weight:800;
+color:#ff5e14;
+}
+.grid{
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+}
+.card{
+background:#fff;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+transition:.35s;
+}
+.card:hover{
+transform:translateY(-10px);
+}
+.card img{
+width:100%;
+height:260px;
+object-fit:cover;
+}
+.content{
+padding:20px;
+}
+.timeline{
+max-width:900px;
+margin:auto;
+}
+.step{
+background:#fff;
+padding:25px;
+margin-bottom:15px;
+border-left:5px solid #ff5e14;
+box-shadow:0 5px 15px rgba(0,0,0,.05);
+border-radius:10px;
+}
+.review{
+background:#fff;
+padding:25px;
+border-radius:18px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+.calc,.cta{
+background:#111;
+color:white;
+}
+form{
+max-width:800px;
+margin:auto;
+}
+input,textarea,select{
+width:100%;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+border:none;
+font-family:inherit;
+}
+button{
+background:#ff5e14;
+color:white;
+border:none;
+padding:15px 25px;
+border-radius:10px;
+cursor:pointer;
+font-weight:700;
+}
+footer{
+background:#0b0b0b;
+color:#aaa;
+padding:60px 20px;
+}
+.footer-grid{
+max-width:1200px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+.fade{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+.fade.show{
+opacity:1;
+transform:none;
+}
+.whatsapp,.telegram{
+position:fixed;
+right:20px;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+text-decoration:none;
+color:white;
+}
+.whatsapp{bottom:90px;background:#25D366}
+.telegram{bottom:20px;background:#229ED9}
+@media(max-width:768px){
+.hero h1{font-size:42px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.menu{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="nav">
+<div class="logo">DIRECT LANDING</div>
+<div class="menu">
+<a href="#services">Услуги</a>
+<a href="#works">Наши работы</a>
+<a href="#reviews">Отзывы</a>
+<a href="#contacts">Контакты</a>
+</div>
+<a href="#calc" class="btn">Получить смету</a>
+</div>
+</header>
+
+<section class="hero">
+<div>
+<h1>Прокладка наружных сетей, сантехника и ремонт помещений под ключ</h1>
+<p>Выезд инженера бесплатно. Смета за 1 день. Работа по договору.</p>
+<a href="#calc" class="btn">Рассчитать стоимость</a>
+</div>
+</section>
+
+<section class="fade">
+<div class="wrap">
+<h2>Почему выбирают нас</h2>
+<div class="advantages">
+<div class="adv">Собственная техника</div>
+<div class="adv">Работа по СНиП</div>
+<div class="adv">Гарантия до 5 лет</div>
+<div class="adv">Фотоотчеты по объектам</div>
+</div>
+</div>
+</section>
+
+<section class="fade">
+<div class="wrap">
+<h2>Компания в цифрах</h2>
+<div class="stats">
+<div><div class="num">150+</div><p>Объектов</p></div>
+<div><div class="num">10</div><p>Лет опыта</p></div>
+<div><div class="num">30</div><p>Специалистов</p></div>
+<div><div class="num">5</div><p>Лет гарантии</p></div>
+</div>
+</div>
+</section>
+
+<section id="services" class="fade">
+<div class="wrap">
+<h2>Услуги</h2>
+<div class="grid">
+<div class="card"><div class="content"><h3>Наружные сети</h3><p>Водопровод, канализация, ливневые системы.</p></div></div>
+<div class="card"><div class="content"><h3>Сантехника под ключ</h3><p>Монтаж и разводка инженерных систем.</p></div></div>
+<div class="card"><div class="content"><h3>Ремонт помещений</h3><p>Офисы, магазины и коммерческие объекты.</p></div></div>
+</div>
+</div>
+</section>
+
+<section id="works" class="fade">
+<div class="wrap">
+<h2>Наши работы</h2>
+<div class="grid">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80">
+<div class="content"><strong>Складской комплекс</strong><p>Прокладка наружной канализации</p></div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80">
+<div class="content"><strong>Торговый центр</strong><p>Монтаж водоснабжения</p></div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80">
+<div class="content"><strong>Офисный центр</strong><p>Ремонт коммерческого помещения</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="calc fade" id="calc">
+<div class="wrap">
+<h2>Калькулятор стоимости</h2>
+<form>
+<select>
+<option>Наружные сети</option>
+<option>Сантехника</option>
+<option>Ремонт помещения</option>
+</select>
+<input placeholder="Площадь объекта">
+<input placeholder="Телефон">
+<button>Получить смету</button>
+</form>
+</div>
+</section>
+
+<section class="fade">
+<div class="wrap">
+<h2>Как мы работаем</h2>
+<div class="timeline">
+<div class="step">1. Получаем заявку</div>
+<div class="step">2. Выезжаем на объект</div>
+<div class="step">3. Готовим смету</div>
+<div class="step">4. Подписываем договор</div>
+<div class="step">5. Выполняем работы</div>
+<div class="step">6. Сдаем объект</div>
+</div>
+</div>
+</section>
+
+<section id="reviews" class="fade">
+<div class="wrap">
+<h2>Отзывы клиентов</h2>
+<div class="grid">
+<div class="review">★★★★★<br><br>Смета была подготовлена за один день. Работы выполнены качественно.</div>
+<div class="review">★★★★★<br><br>Все обязательства по договору выполнены в срок.</div>
+<div class="review">★★★★★<br><br>Отличная организация работ и профессиональный подход.</div>
+</div>
+</div>
+</section>
+
+<section class="fade">
+<div class="wrap">
+<h2>Оставить отзыв</h2>
+<form>
+<input placeholder="Ваше имя">
+<input placeholder="Компания">
+<select>
+<option>★★★★★</option>
+<option>★★★★</option>
+<option>★★★</option>
+</select>
+<textarea rows="5" placeholder="Ваш отзыв"></textarea>
+<button>Отправить отзыв</button>
+</form>
+</div>
+</section>
+
+<section class="cta fade">
+<div class="wrap">
+<h2>Получите бесплатную консультацию</h2>
+<form>
+<input placeholder="Имя">
+<input placeholder="Телефон">
+<textarea rows="5" placeholder="Комментарий"></textarea>
+<button>Заказать звонок</button>
+</form>
+</div>
+</section>
+
+<footer id="contacts">
+<div class="footer-grid">
+<div>
+<h3>DIRECT LANDING</h3>
+<p>Инженерные сети и ремонт под ключ.</p>
+</div>
+<div>
+<h3>Контакты</h3>
+<p>+7 (999) 123-45-67</p>
+<p>info@company.ru</p>
+</div>
+<div>
+<h3>Адрес</h3>
+<p>Ваш адрес компании</p>
+</div>
+</div>
+</footer>
+
+<a href="#" class="whatsapp">W</a>
+<a href="#" class="telegram">T</a>
+
+<script>
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+});
+});
+document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
 
